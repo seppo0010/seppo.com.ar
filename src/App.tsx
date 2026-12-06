@@ -55,7 +55,7 @@ const Portfolio = () => {
 
         <section className="mb-12 sm:mb-16">
           <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300 font-serif">
-            Estudiante de <span className="font-semibold text-black dark:text-white">Abogacía</span> y <span className="font-semibold text-black dark:text-white">Licenciatura en Economía</span> en la Universidad de Buenos Aires.<br />
+            <span className="font-semibold text-black dark:text-white">Licenciado en Economía</span> y <span className="font-semibold text-black dark:text-white">Abogado</span> por la Universidad de Buenos Aires.<br />
             Anteriormente <span className="font-semibold text-black dark:text-white">programador</span> en Mural, Anses, Despegar, Brubank, Avature, Twitter.<br />
             Combinación de herramientas jurídicas, económicas e informáticas.
           </p>
@@ -85,13 +85,6 @@ const Portfolio = () => {
               </span>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5 rounded-sm shadow-sm">
-              <h3 className="font-bold text-slate-800 dark:text-slate-200 mb-1">Elementos de Derecho Administrativo</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">Cátedra Balbín • UBA • 2025 en adelante</p>
-              <span className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded font-medium">
-                Ayudante
-              </span>
-            </div>
           </div>
         </section>
 
