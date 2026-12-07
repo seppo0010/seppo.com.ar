@@ -1,14 +1,82 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent: #c2410c;      /* terracota */
+  --grid-line: rgb(15 23 42 / 0.045);
+  --page: #fcfcfa;
+}
+
+.dark {
+  --accent: #fb923c;
+  --grid-line: rgb(255 255 255 / 0.035);
+  --page: #020617;
+}
+
 @theme {
   --font-sans: "Inter", sans-serif;
   --font-serif: "Merriweather", serif;
-  
+
   --color-paper: #fcfcfc;
 }
 
+@theme inline {
+  --color-accent: var(--accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Fondo tipo papel milimetrado, que se desvanece hacia abajo */
+.page-bg {
+  background-color: var(--page);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+}
+
+/* Placeholder para proyectos sin captura */
+.thumb-placeholder {
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
+    radial-gradient(circle at 75% 70%, color-mix(in srgb, #0ea5e9 25%, transparent), transparent 55%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+/* Aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Chips de "sombreros" */
+.hat {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.hat:hover {
+  transform: translateY(-2px) rotate(-2deg);
+  background-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
 @media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .page-bg { background: white !important; }
   .dark {
     color-scheme: light;
   }
